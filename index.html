@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Политика конфиденциальности — Synamyk</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #4ade80;
+    --text: #e8e8e8;
+    --muted: #888;
+    --heading: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(74,222,128,0.06) 0%, transparent 70%);
+  }
+
+  .logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .lang-switcher {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lang-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 6px 18px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(74,222,128,0.05);
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 24px 0 12px;
+  }
+
+  p { margin-bottom: 12px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface);
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    color: var(--text);
+  }
+
+  ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .meta-bar {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .meta-bar span strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    font-size: 14px;
+  }
+
+  .contact-block p { margin-bottom: 4px; }
+
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .lang-section { display: none; }
+  .lang-section.active { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SYNAMYK</div>
+  <div class="subtitle">Privacy Policy / Политика конфиденциальности</div>
+</header>
+
+<div class="lang-switcher">
+  <button class="lang-btn active" onclick="switchLang('ru', this)">Русский</button>
+  <button class="lang-btn" onclick="switchLang('en', this)">English</button>
+</div>
+
+<div class="container">
+
+  <!-- RUSSIAN -->
+  <div class="lang-section active" id="lang-ru">
+
+    <div class="meta-bar">
+      <span><strong>Дата вступления в силу:</strong> 16 мая 2026 г.</span>
+      <span><strong>Правообладатель:</strong> ИП Курманбек Айтмаматов</span>
+      <span><strong>Приложение:</strong> Synamyk</span>
+    </div>
+
+    <div class="section">
+      <h2>1. Общие положения</h2>
+      <p>Настоящая Политика конфиденциальности описывает, как приложение Synamyk («Приложение», «мы», «нас», «наш»), принадлежащее ИП Курманбек Айтмаматов, собирает, использует, хранит и защищает персональные данные пользователей («вы», «ваши»).</p>
+      <p>Используя приложение Synamyk, вы соглашаетесь с условиями настоящей Политики. Если вы не согласны — пожалуйста, не пользуйтесь Приложением.</p>
+    </div>
+
+    <div class="section">
+      <h2>2. Какие данные мы собираем</h2>
+      <h3>2.1 Данные, которые вы предоставляете нам</h3>
+      <table>
+        <tr><th>Категория</th><th>Конкретные данные</th></tr>
+        <tr><td>Учётная запись</td><td>Номер телефона, имя, фамилия, пароль (хранится в зашифрованном виде)</td></tr>
+        <tr><td>Профиль</td><td>Фотография профиля (аватар), биография, регион проживания, язык интерфейса</td></tr>
+        <tr><td>Реферальная программа</td><td>Ваш реферальный код и код пригласившего пользователя</td></tr>
+      </table>
+
+      <h3>2.2 Данные, генерируемые при использовании</h3>
+      <table>
+        <tr><th>Категория</th><th>Конкретные данные</th></tr>
+        <tr><td>Учебная активность</td><td>Результаты тестов, ответы на вопросы, прогресс по уровням, время прохождения</td></tr>
+        <tr><td>Платежи</td><td>Сумма, статус и дата платежа; идентификатор транзакции; номер чека (детали карты не хранятся)</td></tr>
+        <tr><td>Аналитика</td><td>Статистика использования функций, частота прохождения тестов</td></tr>
+        <tr><td>Верификация</td><td>OTP-коды (временно, до истечения срока действия)</td></tr>
+      </table>
+
+      <h3>2.3 Данные, которые мы НЕ собираем</h3>
+      <ul>
+        <li>Данные геолокации</li>
+        <li>Контакты телефонной книги</li>
+        <li>Данные других приложений на вашем устройстве</li>
+        <li>Биометрические данные</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Для чего мы используем ваши данные</h2>
+      <table>
+        <tr><th>Цель</th><th>Основание</th></tr>
+        <tr><td>Регистрация и аутентификация</td><td>Исполнение договора</td></tr>
+        <tr><td>Верификация номера телефона через SMS</td><td>Исполнение договора</td></tr>
+        <tr><td>Отображение профиля и прогресса</td><td>Исполнение договора</td></tr>
+        <tr><td>Обработка платежей</td><td>Исполнение договора</td></tr>
+        <tr><td>AI-анализ результатов тестов</td><td>Законный интерес / согласие</td></tr>
+        <tr><td>Реферальная программа и баллы</td><td>Исполнение договора</td></tr>
+        <tr><td>Уведомления об обновлениях и акциях</td><td>Законный интерес / согласие</td></tr>
+        <tr><td>Улучшение приложения</td><td>Законный интерес</td></tr>
+        <tr><td>Соблюдение законодательства</td><td>Юридическая обязанность</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>4. Передача данных третьим лицам</h2>
+      <p>Мы не продаём ваши данные. Мы привлекаем следующих проверенных партнёров строго для выполнения их функций:</p>
+      <table>
+        <tr><th>Партнёр</th><th>Назначение</th><th>Данные</th></tr>
+        <tr><td>averspay.kg (Finik)</td><td>Обработка платежей</td><td>Сумма, идентификатор пользователя</td></tr>
+        <tr><td>SMSPRO / nikita.kg</td><td>Отправка OTP-кодов</td><td>Номер телефона, код</td></tr>
+        <tr><td>Anthropic (Claude AI)</td><td>AI-анализ результатов</td><td>Обезличенные данные</td></tr>
+        <tr><td>Хранилище файлов (S3/MinIO)</td><td>Хранение аватаров и медиафайлов</td><td>Загруженные файлы</td></tr>
+      </table>
+      <p>Раскрытие данных государственным органам — только по законному требованию в соответствии с законодательством Кыргызской Республики.</p>
+    </div>
+
+    <div class="section">
+      <h2>5. Хранение данных</h2>
+      <ul>
+        <li>Данные аккаунта хранятся в течение всего срока его действия</li>
+        <li>После удаления аккаунта — удаляются в течение 30 дней (кроме финансовых данных — до 5 лет по закону)</li>
+        <li>OTP-коды удаляются автоматически через 5 минут</li>
+        <li>Резервные копии хранятся не более 90 дней</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Безопасность данных</h2>
+      <ul>
+        <li>Шифрование паролей с использованием BCrypt</li>
+        <li>JWT-токены с ограниченным сроком действия</li>
+        <li>Передача данных исключительно по протоколу HTTPS/TLS</li>
+        <li>Ограниченный доступ к базе данных по принципу минимальных привилегий</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. Ваши права</h2>
+      <ul>
+        <li>Получить доступ к своим персональным данным</li>
+        <li>Исправить неточные данные в профиле</li>
+        <li>Удалить свою учётную запись и данные</li>
+        <li>Возражать против обработки в маркетинговых целях</li>
+        <li>Отозвать согласие на получение уведомлений</li>
+      </ul>
+      <p style="margin-top:14px;">Для реализации прав обратитесь к нам через форму обратной связи в приложении Synamyk.</p>
+    </div>
+
+    <div class="section">
+      <h2>8. Дети</h2>
+      <p>Приложение предназначено для пользователей от 14 лет. Мы не собираем данные детей младше 14 лет намеренно. При обнаружении таких данных — свяжитесь с нами для их удаления.</p>
+    </div>
+
+    <div class="section">
+      <h2>9. Изменения в Политике</h2>
+      <p>О существенных изменениях мы уведомим через приложение или по SMS. Продолжение использования приложения означает согласие с обновлённой Политикой.</p>
+    </div>
+
+    <div class="section">
+      <h2>10. Контактная информация</h2>
+      <div class="contact-block">
+        <p><strong>Правообладатель:</strong> ИП Курманбек Айтмаматов</p>
+        <p><strong>Приложение:</strong> Synamyk</p>
+        <p><strong>Обратная связь:</strong> через форму в приложении</p>
+      </div>
+    </div>
+
+  </div><!-- /lang-ru -->
+
+  <!-- ENGLISH -->
+  <div class="lang-section" id="lang-en">
+
+    <div class="meta-bar">
+      <span><strong>Effective Date:</strong> May 16, 2026</span>
+      <span><strong>Operator:</strong> IE Kurmanbekk Aitmamato</span>
+      <span><strong>App:</strong> Synamyk</span>
+    </div>
+
+    <div class="section">
+      <h2>1. Introduction</h2>
+      <p>This Privacy Policy explains how the Synamyk application ("App", "we", "us", "our"), operated by IE Kurmanbekk Aitmamatov, collects, uses, stores, and protects the personal data of its users ("you", "your").</p>
+      <p>By using the Synamyk app, you agree to the terms of this Policy. If you do not agree, please do not use the App.</p>
+    </div>
+
+    <div class="section">
+      <h2>2. Data We Collect</h2>
+      <h3>2.1 Data You Provide to Us</h3>
+      <table>
+        <tr><th>Category</th><th>Specific Data</th></tr>
+        <tr><td>Account</td><td>Phone number, first name, last name, password (stored encrypted)</td></tr>
+        <tr><td>Profile</td><td>Profile photo (avatar), bio, region of residence, interface language</td></tr>
+        <tr><td>Referral Program</td><td>Your referral code and the code of the user who referred you</td></tr>
+      </table>
+
+      <h3>2.2 Data Generated Through App Use</h3>
+      <table>
+        <tr><th>Category</th><th>Specific Data</th></tr>
+        <tr><td>Learning Activity</td><td>Test results, answers to questions, level progress, completion time</td></tr>
+        <tr><td>Payments</td><td>Amount, status, and date; transaction ID; receipt number (card details not stored)</td></tr>
+        <tr><td>Analytics</td><td>App feature usage statistics, test frequency data</td></tr>
+        <tr><td>Verification</td><td>One-time OTP codes (stored temporarily until expiry)</td></tr>
+      </table>
+
+      <h3>2.3 Data We Do NOT Collect</h3>
+      <ul>
+        <li>Location / GPS data</li>
+        <li>Phone book contacts</li>
+        <li>Data from other apps on your device</li>
+        <li>Biometric data</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. How We Use Your Data</h2>
+      <table>
+        <tr><th>Purpose</th><th>Legal Basis</th></tr>
+        <tr><td>Account registration and authentication</td><td>Performance of contract</td></tr>
+        <tr><td>Phone verification via SMS</td><td>Performance of contract</td></tr>
+        <tr><td>Displaying your profile and progress</td><td>Performance of contract</td></tr>
+        <tr><td>Processing payments</td><td>Performance of contract</td></tr>
+        <tr><td>AI-powered analysis of test results</td><td>Legitimate interest / consent</td></tr>
+        <tr><td>Points accrual and referral program</td><td>Performance of contract</td></tr>
+        <tr><td>Notifications about updates and offers</td><td>Legitimate interest / consent</td></tr>
+        <tr><td>Improving app quality</td><td>Legitimate interest</td></tr>
+        <tr><td>Compliance with applicable law</td><td>Legal obligation</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>4. Sharing Data with Third Parties</h2>
+      <p>We do not sell your data. We engage the following trusted service providers strictly to perform their specific functions:</p>
+      <table>
+        <tr><th>Provider</th><th>Purpose</th><th>Data Shared</th></tr>
+        <tr><td>averspay.kg (Finik)</td><td>Payment processing</td><td>Amount, user identifier</td></tr>
+        <tr><td>SMSPRO / nikita.kg</td><td>Sending OTP codes via SMS</td><td>Phone number, OTP code</td></tr>
+        <tr><td>Anthropic (Claude AI)</td><td>AI analysis of test results</td><td>Anonymised result data</td></tr>
+        <tr><td>File Storage (S3/MinIO)</td><td>Storing avatars and media files</td><td>Files you upload</td></tr>
+      </table>
+      <p>We may disclose data to government authorities only upon a lawful request under the laws of the Kyrgyz Republic.</p>
+    </div>
+
+    <div class="section">
+      <h2>5. Data Retention</h2>
+      <ul>
+        <li>Account data is retained for the duration of your account</li>
+        <li>Upon deletion, data is erased within 30 days (financial records — up to 5 years by law)</li>
+        <li>OTP codes are automatically deleted upon expiry (5 minutes)</li>
+        <li>Database backups are retained for no more than 90 days</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Data Security</h2>
+      <ul>
+        <li>Password encryption using BCrypt</li>
+        <li>JWT tokens with limited validity periods</li>
+        <li>All data transmission exclusively over HTTPS/TLS</li>
+        <li>Database access restricted on a least-privilege basis</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. Your Rights</h2>
+      <ul>
+        <li>Access your personal data</li>
+        <li>Correct inaccurate information in your profile</li>
+        <li>Delete your account and data</li>
+        <li>Object to processing for marketing purposes</li>
+        <li>Withdraw consent for receiving notifications</li>
+      </ul>
+      <p style="margin-top:14px;">To exercise your rights, please use the contact form within the Synamyk app.</p>
+    </div>
+
+    <div class="section">
+      <h2>8. Children</h2>
+      <p>The Synamyk app is intended for users aged 14 and over. We do not knowingly collect data from children under 14. If you believe a child has provided us their data, please contact us for deletion.</p>
+    </div>
+
+    <div class="section">
+      <h2>9. Changes to This Policy</h2>
+      <p>We will notify you of material changes via the app or by SMS. Continued use of the app after notification constitutes your acceptance of the updated Policy.</p>
+    </div>
+
+    <div class="section">
+      <h2>10. Contact Information</h2>
+      <div class="contact-block">
+        <p><strong>Operator:</strong> IE Kurmanbekk Aitmamatov</p>
+        <p><strong>App:</strong> Synamyk</p>
+        <p><strong>Contact:</strong> via the in-app feedback form</p>
+      </div>
+    </div>
+
+  </div><!-- /lang-en -->
+
+</div>
+
+<footer>
+  © 2026 ИП Курманбек Айтмаматов · Synamyk · Кыргызская Республика
+</footer>
+
+<script>
+function switchLang(lang, btn) {
+  document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('lang-' + lang).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
